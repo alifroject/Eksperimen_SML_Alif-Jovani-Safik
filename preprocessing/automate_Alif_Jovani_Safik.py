@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler
+import os
 
 def load_data(path):
     """Load raw dataset"""
@@ -37,14 +38,22 @@ def preprocess_data(df):
 
 def save_data(df, output_path):
     """Simpan hasil preprocessing"""
+  
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
     df.to_csv(output_path, index=False)
     print(f"Hasil preprocessing disimpan di: {output_path}")
 
-if __name__ == "__main__":
-    raw_path = "../kc_house_data_raw.csv"
-    output_path = "../preprocessing/kc_house_preprocessing.csv"
+if __name__ == "__main__":  
+    raw_path = "kc_house_data_raw.csv"
+    output_path = "preprocessing/kc_house_preprocessing.csv"
 
-
+    print(f"Loading data from: {raw_path}")
+    print(f"File exists: {os.path.exists(raw_path)}")
+    
     data = load_data(raw_path)
+    print(f"Data loaded with shape: {data.shape}")
+    
     data_prep = preprocess_data(data)
+    print(f"Data after preprocessing shape: {data_prep.shape}")
+    
     save_data(data_prep, output_path)
